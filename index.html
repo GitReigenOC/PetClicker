@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090f">
+    <title>Gaster's Pet Clicker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="game">
+        <header class="game-header">
+            <p class="eyebrow">A LITTLE VOID COMPANION</p>
+            <h1>Gaster's Pet Clicker</h1>
+            <p class="subtitle">Keep the silence company.</p>
+        </header>
+
+        <section class="pet-card" aria-label="Gaster pet game">
+            <p class="click-count">Interactions <span id="click-count">0</span></p>
+
+            <button class="pet-touch" id="pet-button" type="button" aria-label="Pet Gaster">
+                <img src="Images/AnGaster.gif" alt="Pixel art of Gaster" class="pet-image">
+            </button>
+
+            <p class="speech-bubble" id="pet-message" aria-live="polite">A quiet presence... reach out to Gaster.</p>
+
+            <div class="stats" aria-label="Pet stats">
+                <div class="stat">
+                    <div class="stat-label"><span>Hunger</span><span id="pet-hunger">55</span></div>
+                    <div class="meter">
+                        <div class="meter-fill" id="hunger-meter" role="progressbar" aria-label="Hunger"
+                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label"><span>Happiness</span><span id="pet-happiness">75</span></div>
+                    <div class="meter">
+                        <div class="meter-fill" id="happiness-meter" role="progressbar" aria-label="Happiness"
+                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label"><span>Health</span><span id="pet-health">100</span></div>
+                    <div class="meter">
+                        <div class="meter-fill" id="health-meter" role="progressbar" aria-label="Health"
+                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+                    </div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label"><span>Energy</span><span id="pet-energy">80</span></div>
+                    <div class="meter">
+                        <div class="meter-fill" id="energy-meter" role="progressbar" aria-label="Energy"
+                            aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions" aria-label="Pet actions">
+                <button class="pet-button" id="feed-button" type="button">Feed Gaster</button>
+                <button class="pet-button" id="play-button" type="button">Play together</button>
+            </div>
+
+            <section class="upgrades" aria-labelledby="upgrades-title">
+                <h2 id="upgrades-title">Little upgrades</h2>
+                <div class="actions">
+                    <button class="pet-button secondary" id="upgrade-food" type="button">Better snacks · Lv. 1</button>
+                    <button class="pet-button secondary" id="upgrade-toys" type="button">Stranger toys · Lv. 1</button>
+                </div>
+            </section>
+
+            <section class="achievements" id="achievements" aria-live="polite" hidden>
+                <h2>Found in the void</h2>
+                <ul id="achievements-list"></ul>
+            </section>
+        </section>
+        <footer>One small click at a time.</footer>
+    </main>
+</body>
+
+</html>
