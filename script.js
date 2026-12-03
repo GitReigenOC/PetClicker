@@ -12,29 +12,34 @@ const pet = {
 
 const messageSets = {
     pet: [
-        "✂✌ ☝☹⚐✞☜👎 ☟✌☠👎 ☝✋✞☜💧 ✌ ❄✋☠✡📪 ✌🏱🏱☼⚐✞✋☠☝ ☠⚐👎.✂📪",
-        " ✂❄☟☜ ✞⚐✋👎 ☞☜☜☹💧 ✌ ☹✋❄❄☹☜ ☹☜💧💧 ☜💣🏱❄✡.✂📪",
-        "I see you through the screen"
+        "Gaster notices the gentle tap.",
+        "For a moment, the void feels less quiet.",
+        "A tiny nod from your companion."
     ],
     feed: [
-        "✂☝✌💧❄☜☼ ✌👍👍☜🏱❄💧 ❄☟☜ 💧☠✌👍😐 🕈✋❄☟ 💧⚐☹☜💣☠ ☝☼✌❄✋❄🕆👎☜.✂📪",
-        "✂✌ ☞☜🕈 👍☼🕆💣👌💧 👎✋💧✌🏱🏱☜✌☼ ✋☠❄⚐ ❄☟☜ 👎✌☼😐☠☜💧💧.✂📪",
-        "✂❄☟✌❄ 🕈✌💧... 💧🕆☼🏱☼✋💧✋☠☝☹✡ 👎☜☹✋👍✋⚐🕆💧.✂📪"
+        "Gaster accepts the snack with quiet gratitude.",
+        "The crumbs disappear into the darkness.",
+        "That was... surprisingly delicious."
     ],
     play: [
-        "✌ 💧❄☼✌☠☝☜ ☹✋❄❄☹☜ ☝✌💣☜ ☜👍☟⚐☜💧 ❄☟☼⚐🕆☝☟ ❄☟☜ ✞⚐✋👎.✂📪",
-        "✂☝✌💧❄☜☼ 👍✌❄👍☟☜💧 ❄☟☜ ❄⚐✡ 🕈✋❄☟⚐🕆❄ ☹⚐⚐😐✋☠☝.✂📪",
-        " ✂☞⚐☼ ✌ 💣⚐💣☜☠❄📪 ❄☟☜ 💧✋☹☜☠👍☜ ❄🕆☼☠💧 🏱☹✌✡☞🕆☹.✂📪"
+        "A strange little game echoes through the void.",
+        "Gaster catches the toy without looking.",
+        "For a moment, the silence turns playful."
+    ],
+    love: [
+        "Gaster feels your kindness. The void feels warmer.",
+        "A little affection goes a long way.",
+        "Gaster sends a quiet heart right back."
     ],
     foodUpgrade: [
-        "✂❄☟☜ 💧☠✌👍😐💧 ☟✌✞☜ 👌☜👍⚐💣☜ 👎☜☹✋☝☟❄☞🕆☹☹✡ 💣✡💧❄☜☼✋⚐🕆💧.✂📪",
-        "✂✌ ☹✋❄❄☹☜ 💣⚐☼☜ ☞☹✌✞⚐☼ ☞☼⚐💣 👌☜✡⚐☠👎 ❄☟☜ ✞⚐✋👎.✂📪",
-        " ✂☝✌💧❄☜☼ ✌🏱🏱☼⚐✞☜💧 ⚐☞ ❄☟☜ ✋💣🏱☼⚐✞☜👎 🏱☼⚐✞✋💧✋⚐☠💧.✂📪"
+        "The snacks have become delightfully mysterious.",
+        "A little more flavor from beyond the void.",
+        "Gaster approves of the improved provisions."
     ],
     toyUpgrade: [
-        "✂❄☟☜ ☠☜🕈 ❄⚐✡ 💣✌😐☜💧 ✌☠ 🕆☠💧☜❄❄☹✋☠☝ ☹✋❄❄☹☜ ☠⚐✋💧☜.✂📪",
-        "✂✌ 👍🕆☼✋⚐🕆💧 ✌☼❄✋☞✌👍❄ ☺⚐✋☠💧 🏱☹✌✡❄✋💣☜",
-        "✂☝✌💧❄☜☼ ☜✠✌💣✋☠☜💧 ❄☟☜ ❄⚐✡. ✋❄ 🏱✌💧💧☜💧"
+        "The new toy makes an unsettling little noise.",
+        "A curious artifact joins playtime.",
+        "Gaster examines the toy. It passes."
     ]
 };
 
@@ -43,7 +48,9 @@ const messagePositions = Object.fromEntries(
 );
 
 const elements = {
+    card: document.getElementById("pet-card"),
     message: document.getElementById("pet-message"),
+    expression: document.getElementById("pet-expression"),
     count: document.getElementById("click-count"),
     hunger: document.getElementById("pet-hunger"),
     happiness: document.getElementById("pet-happiness"),
@@ -104,6 +111,7 @@ function updateMeter(name, value) {
 }
 
 function updatePetStatus() {
+    elements.card.dataset.mood = pet.hunger >= 75 ? "hungry" : pet.happiness >= 85 ? "happy" : "calm";
     updateText(elements.count, pet.interactions);
     updateText(elements.hunger, pet.hunger);
     updateText(elements.happiness, pet.happiness);
@@ -126,23 +134,25 @@ function handleAction(action) {
         case "pet":
             pet.happiness = clamp(pet.happiness + 4);
             pet.energy = clamp(pet.energy - 2);
+            elements.expression.textContent = "( •̀ᴗ•́ )";
             break;
         case "feed":
             pet.hasBeenFed = true;
-            pet.hunger = clamp(pet.hunger + (18 + (pet.foodLevel - 1) * 5));
+            pet.hunger = clamp(pet.hunger - (10 + (pet.foodLevel - 1) * 5));
             pet.happiness = clamp(pet.happiness + 5);
             pet.health = clamp(pet.health + 2);
             pet.energy = clamp(pet.energy + 8);
+            elements.expression.textContent = "(ᵔᴥᵔ)";
             break;
         case "play":
-            if (pet.energy < 16) {
-                showMessage("play");
-                updatePetStatus();
-                return;
-            }
             pet.happiness = clamp(pet.happiness + 10 + (pet.toyLevel - 1) * 3);
-            pet.hunger = clamp(pet.hunger - 9);
+            pet.hunger = clamp(pet.hunger + 5);
             pet.energy = clamp(pet.energy - 16);
+            elements.expression.textContent = "(✧ω✧)";
+            break;
+        case "love":
+            pet.happiness = clamp(pet.happiness + 10);
+            elements.expression.textContent = "(♥ω♥)";
             break;
         case "foodUpgrade":
             pet.foodLevel += 1;
@@ -161,6 +171,7 @@ function handleAction(action) {
 document.getElementById("pet-button").addEventListener("click", () => handleAction("pet"));
 document.getElementById("feed-button").addEventListener("click", () => handleAction("feed"));
 document.getElementById("play-button").addEventListener("click", () => handleAction("play"));
+document.getElementById("love-button").addEventListener("click", () => handleAction("love"));
 document.getElementById("upgrade-food").addEventListener("click", () => handleAction("foodUpgrade"));
 document.getElementById("upgrade-toys").addEventListener("click", () => handleAction("toyUpgrade"));
 

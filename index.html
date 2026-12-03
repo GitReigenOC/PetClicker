@@ -18,11 +18,13 @@
             <p class="subtitle">Keep the silence company.</p>
         </header>
 
-        <section class="pet-card" aria-label="Gaster pet game">
+        <section class="pet-card" id="pet-card" data-mood="calm" aria-label="Gaster pet game">
+            <h2 class="pet-name">Gaster</h2>
             <p class="click-count">Interactions <span id="click-count">0</span></p>
 
             <button class="pet-touch" id="pet-button" type="button" aria-label="Pet Gaster">
                 <img src="Images/AnGaster.gif" alt="Pixel art of Gaster" class="pet-image">
+                <span class="pet-expression" id="pet-expression" aria-hidden="true">( •̀ᴗ•́ )</span>
             </button>
 
             <p class="speech-bubble" id="pet-message" aria-live="polite">A quiet presence... reach out to Gaster.</p>
@@ -61,6 +63,7 @@
             <div class="actions" aria-label="Pet actions">
                 <button class="pet-button" id="feed-button" type="button">Feed Gaster</button>
                 <button class="pet-button" id="play-button" type="button">Play together</button>
+                <button class="pet-button" id="love-button" type="button">Show affection</button>
             </div>
 
             <section class="upgrades" aria-labelledby="upgrades-title">
